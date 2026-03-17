@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monvue® — Contact Lenses Engineered for Indian Skin Tones</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#080808; --black2:#0d0d0b; --black3:#111110;
+  --gold:#C9A96E; --gold-l:#E8D5B0; --gold-d:#8A6E42; --gold-xs:rgba(201,169,110,0.08);
+  --cream:#F4F0E8; --white:#FAFAF8;
+  --g1:#282826; --g2:#444441; --g3:#6A6860; --g4:#9A9890;
+  --text:#D4CEC4; --rule:rgba(255,255,255,0.07);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--text);font-family:var(--fb);overflow-x:hidden;cursor:default;}
+a{text-decoration:none;color:inherit;}
+button{font-family:var(--fb);cursor:pointer;}
+img{max-width:100%;display:block;}
+
+/* ═══════════════════════════════════════════════════════════
+   PAGE ROUTING
+═══════════════════════════════════════════════════════════ */
+.page{display:none;animation:pageIn .45s ease both;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(8,8,8,0.96);
+  border-bottom:1px solid rgba(201,169,110,0.1);
+  backdrop-filter:blur(16px);
+  transition:background .3s;
+}
+.nav-logo{font-family:var(--fd);font-size:28px;font-weight:400;color:var(--gold);letter-spacing:.03em;cursor:pointer;transition:opacity .2s;}
+.nav-logo:hover{opacity:.8;}
+.nav-logo sup{font-size:12px;top:-8px;position:relative;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;font-weight:400;color:var(--text);letter-spacing:.13em;text-transform:uppercase;opacity:.65;transition:opacity .2s,color .2s;padding:4px 0;border-bottom:1px solid transparent;}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold);border-bottom-color:rgba(201,169,110,.4);}
+.nav-r{display:flex;align-items:center;gap:20px;}
+.nav-badge{font-size:10px;color:var(--g3);letter-spacing:.06em;border:1px solid rgba(255,255,255,.06);padding:5px 10px;}
+.nav-shop{font-size:11px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:9px 22px;border:none;transition:background .2s;}
+.nav-shop:hover{background:var(--gold-l);}
+.nav-cart{font-size:18px;color:var(--g3);padding:4px;transition:color .2s;}
+.nav-cart:hover{color:var(--gold);}
+
+/* ═══════════════════════════════════════════════════════════
+   SHARED UTILITIES
+═══════════════════════════════════════════════════════════ */
+.pt-nav{padding-top:var(--nav-h);}
+.eyebrow{font-size:10px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);flex-shrink:0;}
+.display{font-family:var(--fd);font-weight:300;color:var(--cream);line-height:1.06;letter-spacing:-.01em;}
+.display em{font-style:italic;color:var(--gold);}
+.body-text{font-size:15px;line-height:1.78;color:var(--text);opacity:.78;}
+.rule{height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.18) 30%,rgba(201,169,110,.18) 70%,transparent);margin:0 48px;}
+.section-wrap{padding:90px 48px;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;}
+
+/* Buttons */
+.btn{display:inline-block;font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;padding:13px 34px;border:none;transition:all .25s;cursor:pointer;}
+.btn-gold{color:var(--black);background:var(--gold);}
+.btn-gold:hover{background:var(--gold-l);}
+.btn-ghost{color:var(--gold);background:transparent;border:1px solid rgba(201,169,110,.3);}
+.btn-ghost:hover{background:rgba(201,169,110,.08);border-color:var(--gold);}
+.btn-full{width:100%;text-align:center;display:block;}
+
+/* Stars */
+.stars{color:var(--gold);letter-spacing:2px;font-size:12px;}
+
+/* Pill badge */
+.pill{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;backdrop-filter:blur(8px);}
+.pill-gold{background:rgba(8,8,8,.82);border:1px solid rgba(201,169,110,.3);color:var(--gold);}
+.pill-solid{background:rgba(201,169,110,.92);color:var(--black);}
+.pill-dim{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);}
+.pill-rx{background:rgba(50,80,50,.85);border:1px solid rgba(100,180,100,.25);color:#8fd4a0;}
+
+/* WhatsApp */
+#wa{position:fixed;bottom:28px;right:28px;z-index:950;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.32);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+#wa:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.48);}
+#wa svg{width:27px;height:27px;fill:#fff;}
+
+/* Value strip */
+.val-strip{background:var(--g1);border-top:1px solid rgba(201,169,110,.12);border-bottom:1px solid rgba(201,169,110,.12);padding:16px 48px;display:flex;justify-content:center;gap:56px;flex-wrap:wrap;}
+.val-item{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);opacity:.7;}
+.val-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+/* Footer */
+footer{background:#030303;padding:56px 48px 28px;border-top:1px solid rgba(201,169,110,.1);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:44px;}
+.footer-brand{font-family:var(--fd);font-size:30px;font-weight:300;color:var(--gold);margin-bottom:12px;}
+.footer-tagline{font-size:13px;color:var(--g3);line-height:1.65;max-width:240px;margin-bottom:20px;}
+.footer-social{display:flex;gap:10px;}
+.soc-btn{width:32px;height:32px;border:1px solid rgba(201,169,110,.2);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);transition:all .2s;cursor:pointer;}
+.soc-btn:hover{background:var(--gold);color:var(--black);}
+.f-col h4{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:18px;}
+.f-col a{display:block;font-size:13px;color:var(--g3);margin-bottom:9px;transition:color .2s;}
+.f-col a:hover{color:var(--gold);}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.04);font-size:11px;}
+.footer-bot-l{color:var(--g3);}
+.footer-bot-r{color:var(--gold);display:flex;align-items:center;gap:8px;}
+.footer-bot-r::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;}
+
+/* ═══════════════════════════════════════════════════════════
+   HOMEPAGE
+═══════════════════════════════════════════════════════════ */
+#home .hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:flex-end;overflow:hidden;}
+#home .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#1c1510 0%,#080808 55%,#080a0d 100%);}
+#home .hero-face{position:absolute;right:0;top:0;bottom:0;width:58%;background:radial-gradient(ellipse at 65% 35%,#261a10 0%,#0d0908 50%,#080808 100%);opacity:.92;}
+#home .hero-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.94) 28%,rgba(8,8,8,.32) 65%,rgba(8,8,8,.08) 100%);}
+#home .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.03) 1px,transparent 1px);background-size:72px 72px;opacity:.6;}
+#home .hero-content{position:relative;z-index:2;padding:0 48px 84px;max-width:640px;animation:pageIn .8s ease both;}
+#home .hero-hl{font-family:var(--fd);font-size:clamp(48px,6.5vw,80px);font-weight:300;color:var(--cream);line-height:1.06;margin-bottom:22px;letter-spacing:-.01em;}
+#home .hero-hl em{font-style:italic;color:var(--gold);}
+#home .hero-sub{font-size:15px;color:var(--text);opacity:.76;line-height:1.75;max-width:450px;margin-bottom:38px;}
+#home .hero-acts{display:flex;gap:16px;flex-wrap:wrap;}
+#home .hero-trust{position:absolute;right:48px;bottom:84px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:10px;animation:pageIn 1s ease .2s both;}
+#home .trust-chip{background:rgba(8,8,8,.78);border:1px solid rgba(201,169,110,.22);padding:9px 14px;backdrop-filter:blur(12px);font-size:11px;color:var(--gold-l);display:flex;align-items:center;gap:8px;}
+#home .trust-chip small{opacity:.55;font-size:10px;}
+#home .scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;}
+#home .scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+#home .scroll-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);}
+
+/* Diff panels */
+#home .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1400px;margin:0 auto;}
+#home .diff-panel{position:relative;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:44px;cursor:pointer;}
+#home .dp-bg{position:absolute;inset:0;transition:transform .6s ease;}
+#home .diff-panel:hover .dp-bg{transform:scale(1.04);}
+#home .dp1{background:radial-gradient(ellipse at 40% 40%,#1e2018,#080808);}
+#home .dp2{background:radial-gradient(ellipse at 60% 30%,#1e1410,#0a0806);}
+#home .dp-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.88) 30%,transparent);}
+#home .dp-content{position:relative;z-index:2;}
+#home .dp-num{font-family:var(--fd);font-size:80px;font-weight:300;color:rgba(201,169,110,.1);line-height:1;margin-bottom:-14px;}
+#home .dp-title{font-family:var(--fd);font-size:30px;font-weight:300;color:var(--cream);margin-bottom:8px;}
+#home .dp-desc{font-size:13px;color:var(--text);opacity:.68;line-height:1.6;max-width:320px;margin-bottom:18px;}
+#home .dp-link{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;transition:gap .2s;}
+#home .dp-link:hover{gap:14px;}
+
+/* Bestsellers */
+#home .prod-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+#home .vw-all{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;transition:gap .2s;cursor:pointer;}
+#home .vw-all:hover{gap:14px;}
+
+/* Steps */
+#home .steps-bg{background:var(--g1);padding:80px 48px;}
+#home .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;}
+#home .step{padding:28px 24px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:border-color .2s;}
+#home .step:hover{border-top-color:var(--gold);}
+#home .step-n{font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.15);line-height:1;margin-bottom:14px;}
+#home .step-t{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:8px;}
+#home .step-d{font-size:13px;color:var(--text);opacity:.62;line-height:1.6;}
+
+/* Trust bar */
+#home .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+#home .tr-item{padding:32px 20px;text-align:center;border:1px solid rgba(201,169,110,.08);transition:border-color .2s;}
+#home .tr-item:hover{border-color:rgba(201,169,110,.2);}
+#home .tr-icon{font-size:26px;margin-bottom:10px;opacity:.8;}
+#home .tr-title{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:5px;}
+#home .tr-desc{font-size:12px;color:var(--g3);line-height:1.5;}
+
+/* EMI banner */
+#home .emi-bar{padding:15px 48px;background:var(--g1);border-top:1px solid rgba(201,169,110,.1);display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;}
+#home .emi-lbl{font-size:11px;color:var(--g3);letter-spacing:.06em;}
+#home .emi-pills{display:flex;gap:8px;}
+#home .emi-p{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.22);padding:5px 13px;}
+
+/* ═══════════════════════════════════════════════════════════
+   PRODUCT CARD (shared between home + plp)
+═══════════════════════════════════════════════════════════ */
+.pc{position:relative;cursor:pointer;}
+.pc-img{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.pc-bg{position:absolute;inset:0;transition:transform .55s ease;}
+.pc:hover .pc-bg{transform:scale(1.05);}
+.pc-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.canister{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:12px;letter-spacing:.06em;transition:transform .4s;}
+.pc:hover .canister{transform:scale(.9);}
+.can-stone{background:radial-gradient(circle at 35% 35%,#505050,#2a2a28);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.5);}
+.can-sage{background:radial-gradient(circle at 35% 35%,#3c5438,#1c2e18);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
+.can-sand{background:radial-gradient(circle at 35% 35%,#7c6240,#4a3820);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
+.can-honey{background:radial-gradient(circle at 35% 35%,#8a6828,#4a3410);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
+.can-lgrey{background:radial-gradient(circle at 35% 35%,#3a3a3a,#1a1a1a);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
+.can-choco{background:radial-gradient(circle at 35% 35%,#4a2818,#201008);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
+.bg-stone{background:radial-gradient(ellipse at 50% 35%,#2e2e2c,#111110);}
+.bg-sage{background:radial-gradient(ellipse at 50% 35%,#1c2218,#0a0e09);}
+.bg-sand{background:radial-gradient(ellipse at 50% 35%,#2c2014,#120e08);}
+.bg-honey{background:radial-gradient(ellipse at 50% 35%,#322410,#160e06);}
+.bg-lgrey{background:radial-gradient(ellipse at 50% 35%,#242424,#0e0e0e);}
+.bg-choco{background:radial-gradient(ellipse at 50% 35%,#2a1810,#100a08);}
+.pc-badges{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;z-index:3;}
+.pc-qa{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(8,8,8,.93);backdrop-filter:blur(8px);padding:14px 16px;transform:translateY(100%);transition:transform .3s ease;border-top:1px solid rgba(201,169,110,.2);}
+.pc:hover .pc-qa{transform:translateY(0);}
+.qa-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--g3);margin-bottom:9px;}
+.qa-opts{display:flex;gap:5px;flex-wrap:wrap;}
+.qa-opt{font-size:10px;color:var(--text);border:1px solid rgba(255,255,255,.1);padding:4px 9px;cursor:pointer;transition:all .15s;background:transparent;}
+.qa-opt:hover,.qa-opt.sel{border-color:var(--gold);color:var(--gold);}
+.qa-opt.sel{background:var(--gold);color:var(--black);}
+.pc-info{padding:16px 0 26px;}
+.pc-stars-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.pc-name{font-family:var(--fd);font-size:22px;font-weight:400;color:var(--cream);margin-bottom:3px;}
+.pc-desc{font-size:12px;color:var(--g3);line-height:1.5;margin-bottom:12px;}
+.pc-foot{display:flex;justify-content:space-between;align-items:flex-end;}
+.pc-price{font-size:15px;font-weight:500;color:var(--gold);}
+.pc-price-sub{font-size:10px;color:var(--g3);margin-top:2px;letter-spacing:.04em;}
+.pc-add{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.3);padding:8px 16px;background:transparent;transition:all .2s;cursor:pointer;}
+.pc-add:hover{background:var(--gold);color:var(--black);}
+
+/* ═══════════════════════════════════════════════════════════
+   PLP
+═══════════════════════════════════════════════════════════ */
+#plp .plp-hero{padding:80px 48px 60px;background:linear-gradient(135deg,#0f0c08 0%,#080808 60%,#0a0d0a 100%);position:relative;overflow:hidden;}
+#plp .plp-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.05),transparent 70%);}
+#plp .plp-hl{font-size:clamp(36px,5vw,62px);}
+#plp .plp-sub{font-size:14px;color:var(--text);opacity:.7;max-width:480px;line-height:1.72;margin-top:14px;}
+#plp .plp-pills{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+
+/* Filter bar */
+#plp .filter-bar{padding:14px 48px;background:var(--g1);border-bottom:1px solid rgba(201,169,110,.1);display:flex;align-items:center;gap:0;overflow-x:auto;}
+#plp .f-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin-right:22px;white-space:nowrap;flex-shrink:0;}
+#plp .f-pills{display:flex;gap:6px;}
+#plp .fp{font-size:11px;color:var(--text);border:1px solid rgba(255,255,255,.09);padding:7px 15px;cursor:pointer;transition:all .2s;background:transparent;white-space:nowrap;}
+#plp .fp.active,#plp .fp:hover{border-color:var(--gold);color:var(--gold);}
+#plp .fp.active{background:var(--gold-xs);}
+#plp .f-sep{width:1px;height:26px;background:rgba(255,255,255,.07);margin:0 18px;flex-shrink:0;}
+#plp .results-bar{padding:14px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);}
+#plp .rc{font-size:12px;color:var(--g3);}
+#plp .rc strong{color:var(--text);}
+#plp .sort{font-family:var(--fb);font-size:11px;color:var(--text);background:transparent;border:1px solid rgba(255,255,255,.1);padding:7px 13px;cursor:pointer;outline:none;letter-spacing:.05em;}
+
+/* Compat table */
+#plp .compat{padding:60px 48px 80px;background:#050505;}
+#plp .compat-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;}
+#plp .compat-note{font-size:12px;color:var(--g3);max-width:300px;text-align:right;line-height:1.5;}
+#plp table{width:100%;border-collapse:collapse;font-size:13px;}
+#plp thead th{font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap;}
+#plp tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;}
+#plp tbody tr:hover{background:rgba(201,169,110,.04);}
+#plp td{padding:11px 16px;color:var(--text);font-size:13px;}
+#plp td.sn{color:var(--cream);font-weight:500;}
+#plp td.ck{color:#4CAF90;font-size:15px;}
+#plp td.pc-gold{color:var(--gold);font-weight:500;}
+
+/* ═══════════════════════════════════════════════════════════
+   PDP
+═══════════════════════════════════════════════════════════ */
+#pdp .pdp-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - var(--nav-h));}
+
+/* Gallery */
+#pdp .gallery{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));display:flex;gap:12px;padding:28px 24px 28px 48px;overflow:hidden;}
+#pdp .thumbs{display:flex;flex-direction:column;gap:8px;width:70px;}
+#pdp .thumb{width:70px;height:70px;border:1px solid rgba(255,255,255,.07);overflow:hidden;cursor:pointer;transition:border-color .2s;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#pdp .thumb.act{border-color:var(--gold);}
+#pdp .thumb-c{width:36px;height:36px;border-radius:50%;}
+#pdp .main-img{flex:1;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+#pdp .main-lens{width:240px;height:240px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;color:rgba(255,255,255,.4);letter-spacing:.08em;transition:all .4s;}
+#pdp .img-badge{position:absolute;top:18px;left:18px;}
+
+/* Purchase panel */
+#pdp .pp{padding:36px 48px 36px 28px;overflow-y:auto;max-height:calc(100vh - var(--nav-h));}
+#pdp .p-name{font-size:clamp(44px,4.5vw,62px);margin-bottom:6px;}
+#pdp .p-shade{font-size:13px;color:var(--g3);margin-bottom:18px;letter-spacing:.04em;}
+#pdp .p-rat{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+#pdp .rat-num{font-size:12px;color:var(--g3);}
+#pdp .rat-link{font-size:12px;color:var(--gold);cursor:pointer;}
+#pdp .social-bar{display:flex;align-items:center;gap:8px;padding:10px 13px;background:rgba(8,8,8,.5);border:1px solid rgba(255,255,255,.06);margin-bottom:18px;}
+#pdp .avs{display:flex;}
+#pdp .av{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#3a3028,#1a1810);border:1.5px solid var(--black);margin-left:-5px;}
+#pdp .av:first-child{margin-left:0;}
+#pdp .sb-txt{font-size:11px;color:var(--text);opacity:.75;}
+#pdp .sb-txt strong{color:var(--gold);}
+#pdp .price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:5px;}
+#pdp .price{font-size:30px;font-weight:500;color:var(--gold);}
+#pdp .price-unit{font-size:13px;color:var(--g3);}
+#pdp .emi-line{font-size:12px;color:var(--text);opacity:.6;margin-bottom:22px;}
+#pdp .emi-line a{color:var(--gold);}
+#pdp .div{height:1px;background:rgba(255,255,255,.07);margin:18px 0;}
+
+/* Shade selector */
+#pdp .sel-lbl{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:12px;}
+#pdp .shades{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+#pdp .sd{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s;}
+#pdp .sd.act{border-color:var(--gold);}
+#pdp .sd-stone{background:radial-gradient(circle at 35% 35%,#505050,#2a2a28);}
+#pdp .sd-sage{background:radial-gradient(circle at 35% 35%,#3c5438,#1c2e18);}
+#pdp .sd-sand{background:radial-gradient(circle at 35% 35%,#7c6240,#4a3820);}
+#pdp .sd-honey{background:radial-gradient(circle at 35% 35%,#8a6828,#4a3410);}
+#pdp .sd-lgrey{background:radial-gradient(circle at 35% 35%,#3a3a3a,#1a1a1a);}
+#pdp .sd-choco{background:radial-gradient(circle at 35% 35%,#4a2818,#201008);}
+
+/* Rx box */
+#pdp .rx-box{background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.15);padding:18px;margin-bottom:18px;}
+#pdp .rx-hd{font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--cream);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+#pdp .rx-help{font-size:10px;color:var(--gold);font-weight:400;letter-spacing:.05em;cursor:pointer;}
+#pdp .rx-sub{font-size:12px;color:var(--g3);margin-bottom:14px;line-height:1.5;}
+#pdp .rx-toggle{display:flex;border:1px solid rgba(255,255,255,.1);margin-bottom:14px;}
+#pdp .rx-tb{flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--text);border:none;cursor:pointer;transition:all .2s;}
+#pdp .rx-tb.act{background:var(--gold);color:var(--black);font-weight:500;}
+#pdp .rx-row{display:flex;gap:12px;margin-bottom:10px;}
+#pdp .rx-f{flex:1;}
+#pdp .rx-f label{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-bottom:5px;}
+#pdp select{width:100%;font-family:var(--fb);font-size:12px;color:var(--cream);background:rgba(8,8,8,.6);border:1px solid rgba(255,255,255,.12);padding:9px 11px;cursor:pointer;outline:none;transition:border-color .2s;appearance:none;}
+#pdp select:focus{border-color:var(--gold);}
+#pdp .rx-note{font-size:11px;color:var(--g3);line-height:1.5;}
+#pdp .rx-note a{color:var(--gold);}
+#pdp .upload-row{margin-top:10px;padding:11px;border:1px dashed rgba(201,169,110,.2);display:flex;align-items:center;gap:9px;cursor:pointer;transition:border-color .2s;}
+#pdp .upload-row:hover{border-color:rgba(201,169,110,.4);}
+#pdp .up-txt{font-size:11px;color:var(--g3);line-height:1.5;}
+#pdp .up-txt strong{color:var(--text);display:block;}
+
+/* Qty */
+#pdp .qty-row{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+#pdp .qty-lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--text);width:76px;}
+#pdp .qty-ctrl{display:flex;align-items:center;border:1px solid rgba(255,255,255,.12);}
+#pdp .qb{width:36px;height:36px;background:transparent;border:none;color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+#pdp .qb:hover{background:rgba(255,255,255,.06);}
+#pdp .qn{width:46px;text-align:center;font-size:14px;color:var(--cream);}
+#pdp .qty-hint{font-size:11px;color:var(--g3);}
+
+/* CTA */
+#pdp .add-btn{display:block;width:100%;font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--black);background:var(--gold);border:none;padding:17px 32px;cursor:pointer;transition:all .25s;margin-bottom:10px;text-align:center;}
+#pdp .add-btn:hover{background:var(--gold-l);}
+#pdp .wish-btn{display:block;width:100%;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid rgba(201,169,110,.25);padding:12px 32px;cursor:pointer;transition:all .2s;margin-bottom:18px;text-align:center;}
+#pdp .wish-btn:hover{border-color:var(--gold);background:rgba(201,169,110,.06);}
+#pdp .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px;}
+#pdp .tb{padding:9px 7px;border:1px solid rgba(255,255,255,.07);text-align:center;}
+#pdp .tb-icon{font-size:15px;margin-bottom:3px;}
+#pdp .tb-txt{font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3);line-height:1.35;}
+#pdp .emi-strip{padding:11px 13px;background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.12);margin-bottom:18px;display:flex;align-items:center;gap:9px;}
+#pdp .emi-st-txt{font-size:12px;color:var(--text);flex:1;}
+#pdp .emi-st-txt strong{color:var(--gold);}
+#pdp .emi-icons{display:flex;gap:5px;}
+#pdp .ei{font-size:10px;border:1px solid rgba(255,255,255,.1);padding:3px 7px;color:var(--g3);}
+
+/* Accordion */
+#pdp .acc{border-top:1px solid rgba(255,255,255,.07);}
+#pdp .ac-item{border-bottom:1px solid rgba(255,255,255,.07);}
+#pdp .ac-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;}
+#pdp .ac-title{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);}
+#pdp .ac-arr{font-size:18px;color:var(--gold);transition:transform .2s;line-height:1;}
+#pdp .ac-item.open .ac-arr{transform:rotate(45deg);}
+#pdp .ac-body{font-size:13px;color:var(--text);opacity:.72;line-height:1.7;padding-bottom:14px;display:none;}
+#pdp .ac-item.open .ac-body{display:block;}
+
+/* Reviews */
+#pdp .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+#pdp .rc-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:18px;transition:border-color .2s;}
+#pdp .rc-card:hover{border-color:rgba(201,169,110,.2);}
+#pdp .rc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+#pdp .rc-name{font-size:13px;font-weight:500;color:var(--cream);}
+#pdp .rc-meta{font-size:10px;color:var(--g3);margin-top:2px;}
+#pdp .rc-body{font-size:13px;color:var(--text);opacity:.72;line-height:1.65;margin-bottom:10px;}
+#pdp .rc-tags{display:flex;gap:5px;flex-wrap:wrap;}
+#pdp .rc-tag{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.2);padding:3px 7px;}
+#pdp .rc-rec{font-size:10px;color:#4CAF90;margin-top:7px;}
+
+/* ═══════════════════════════════════════════════════════════
+   TECHNOLOGY PAGE
+═══════════════════════════════════════════════════════════ */
+#tech .tech-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 50%,#1a1410 0%,#080808 55%);}
+#tech .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.025) 1px,transparent 1px);background-size:64px 64px;}
+#tech .th-inner{padding:80px 48px;position:relative;z-index:2;max-width:880px;}
+#tech .th-hl{font-size:clamp(50px,7vw,88px);line-height:1.04;}
+#tech .th-sub{font-size:16px;color:var(--text);opacity:.74;line-height:1.76;max-width:540px;margin:20px 0 38px;}
+#tech .th-acts{display:flex;gap:16px;}
+
+/* Korea banner */
+#tech .kr-bar{background:rgba(201,169,110,.06);border-top:1px solid rgba(201,169,110,.2);border-bottom:1px solid rgba(201,169,110,.2);padding:22px 48px;display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap;}
+#tech .kr-item{display:flex;align-items:center;gap:12px;}
+#tech .kr-flag{font-size:22px;}
+#tech .kr-title{font-size:13px;font-weight:500;color:var(--cream);}
+#tech .kr-sub{font-size:11px;color:var(--g3);margin-top:1px;}
+#tech .kr-sep{width:1px;height:36px;background:rgba(201,169,110,.18);}
+
+/* Feature sections */
+#tech .feat{padding:90px 48px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1380px;margin:0 auto;}
+#tech .feat.rev{direction:rtl;}
+#tech .feat.rev>*{direction:ltr;}
+#tech .fv{position:relative;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#tech .fv-bg{position:absolute;inset:0;}
+#tech .fv1{background:radial-gradient(ellipse at 40% 40%,#1e1e1a,#080808);}
+#tech .fv2{background:radial-gradient(ellipse at 60% 50%,#141a14,#080808);}
+#tech .fv3{background:radial-gradient(ellipse at 50% 30%,#181814,#080808);}
+#tech .ft-lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+#tech .ft-lbl::before{content:'';width:18px;height:1px;background:var(--gold);}
+#tech .ft-num{font-family:var(--fd);font-size:90px;font-weight:300;color:rgba(201,169,110,.07);line-height:1;margin-bottom:-22px;display:block;}
+#tech .ft-title{font-family:var(--fd);font-size:clamp(30px,3.5vw,46px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:14px;}
+#tech .ft-title em{font-style:italic;color:var(--gold);}
+#tech .ft-body{font-size:15px;color:var(--text);opacity:.74;line-height:1.76;margin-bottom:10px;}
+#tech .ft-callout{font-size:14px;font-weight:500;color:var(--cream);padding:12px 16px;border-left:2px solid var(--gold);background:rgba(201,169,110,.05);margin:16px 0;line-height:1.5;}
+#tech .ft-callout span{color:var(--gold);}
+#tech .ft-specs{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap;}
+#tech .ft-spec-v{font-family:var(--fd);font-size:30px;font-weight:300;color:var(--gold);}
+#tech .ft-spec-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);margin-top:1px;}
+
+/* Layers grid */
+#tech .layers-wrap{padding:80px 48px;background:var(--g1);}
+#tech .layers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;}
+#tech .layer{padding:30px 22px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:all .25s;}
+#tech .layer:hover{border-top-color:var(--gold);background:rgba(201,169,110,.03);}
+#tech .l-num{font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.12);line-height:1;margin-bottom:10px;}
+#tech .l-title{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:6px;}
+#tech .l-tech{font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.05em;}
+#tech .l-desc{font-size:13px;color:var(--text);opacity:.62;line-height:1.6;}
+#tech .l-benefit{margin-top:10px;font-size:12px;color:var(--gold-l);font-style:italic;}
+
+/* Mid CTA */
+#tech .mid-cta{padding:80px 48px;text-align:center;background:linear-gradient(135deg,#0f0c08,#080808 50%,#0a0d0a);border-top:1px solid rgba(201,169,110,.1);border-bottom:1px solid rgba(201,169,110,.1);}
+#tech .mid-hl{font-family:var(--fd);font-size:clamp(30px,4vw,50px);font-weight:300;color:var(--cream);margin-bottom:12px;}
+#tech .mid-hl em{font-style:italic;color:var(--gold);}
+#tech .mid-sub{font-size:15px;color:var(--text);opacity:.7;max-width:460px;margin:0 auto 30px;line-height:1.7;}
+#tech .mid-acts{display:flex;gap:14px;justify-content:center;}
+
+/* Compare table */
+#tech .compare{padding:90px 48px;background:#050505;}
+#tech .cmp-inner{max-width:880px;margin:0 auto;}
+#tech table{width:100%;border-collapse:collapse;}
+#tech thead th{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:13px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);}
+#tech thead th.hl{color:var(--gold);}
+#tech tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;}
+#tech tbody tr:hover{background:rgba(201,169,110,.03);}
+#tech td{padding:13px 18px;font-size:13px;color:var(--text);}
+#tech td.fc{color:var(--cream);}
+#tech td.ck{color:#4CAF90;font-size:15px;}
+#tech td.cx{color:#555;font-size:15px;}
+#tech td.mv{color:var(--gold);font-weight:500;}
+#tech .col-mv{background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.12);border-right:1px solid rgba(201,169,110,.12);}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav id="nav">
+  <div class="nav-logo" onclick="go('home')">monvue<sup>®</sup></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('home')" data-page="home">Home</a></li>
+    <li><a href="#" onclick="go('plp')"  data-page="plp">Shop</a></li>
+    <li><a href="#" onclick="go('tech')" data-page="tech">Technology</a></li>
+    <li><a href="#" onclick="go('home')" data-page="">How to Use</a></li>
+  </ul>
+  <div class="nav-r">
+    <span class="nav-badge">🇰🇷 Made in Korea</span>
+    <span class="nav-cart" onclick="go('plp')">🛍</span>
+    <button class="nav-shop" onclick="go('plp')">Shop Now</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HOMEPAGE
+═══════════════════════════════════════════════════════════ -->
+<div id="home" class="page active pt-nav">
+
+  <!-- Hero -->
+  <section style="position:relative">
+    <div class="hero" style="position:relative;height:100vh;min-height:680px;display:flex;align-items:flex-end;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#1c1510 0%,#080808 55%,#080a0d 100%);"></div>
+      <div style="position:absolute;right:0;top:0;bottom:0;width:58%;background:radial-gradient(ellipse at 65% 35%,#261a10 0%,#0d0908 50%,#080808 100%);opacity:.92;"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.94) 28%,rgba(8,8,8,.3) 65%,rgba(8,8,8,.08) 100%);"></div>
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.028) 1px,transparent 1px);background-size:72px 72px;"></div>
+
+      <!-- Hero content -->
+      <div style="position:relative;z-index:2;padding:0 48px 84px;max-width:640px;animation:pageIn .8s ease both;">
+        <div class="eyebrow" style="margin-bottom:18px;">Korean Lens Technology</div>
+        <h1 style="font-family:var(--fd);font-size:clamp(46px,6.5vw,78px);font-weight:300;color:var(--cream);line-height:1.06;letter-spacing:-.01em;margin-bottom:20px;">Engineered for<br><em style="font-style:italic;color:var(--gold);">Indian skin tones</em></h1>
+        <p style="font-size:15px;color:var(--text);opacity:.76;line-height:1.75;max-width:440px;margin-bottom:36px;">Contact lenses crafted for the full spectrum of South Asian complexions. Precision-made in Korea. Worn by thousands across India.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="go('plp')">Shop the Collection</button>
+          <button class="btn btn-ghost" onclick="go('tech')">The Technology</button>
+        </div>
+      </div>
+
+      <!-- Trust chips -->
+      <div style="position:absolute;right:48px;bottom:84px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:10px;animation:pageIn 1s ease .25s both;">
+        <div style="background:rgba(8,8,8,.78);border:1px solid rgba(201,169,110,.22);padding:9px 14px;backdrop-filter:blur(12px);font-size:11px;color:var(--gold-l);display:flex;align-items:center;gap:8px;">★★★★★ <small style="opacity:.55;">4.8 · 2,400+ reviews</small></div>
+        <div style="background:rgba(8,8,8,.78);border:1px solid rgba(201,169,110,.22);padding:9px 14px;backdrop-filter:blur(12px);font-size:11px;color:var(--gold-l);">🇰🇷 Precision-made in Korea</div>
+        <div style="background:rgba(8,8,8,.78);border:1px solid rgba(201,169,110,.22);padding:9px 14px;backdrop-filter:blur(12px);font-size:11px;color:var(--gold-l);">✓ CDSCO Certified</div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;">
+        <div style="width:1px;height:42px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s ease infinite;"></div>
+        <span style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);">Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value strip -->
+  <div class="val-strip">
+    <div class="val-item"><div class="val-dot"></div>Free shipping above ₹999</div>
+    <div class="val-item"><div class="val-dot"></div>Korean lens technology</div>
+    <div class="val-item"><div class="val-dot"></div>Prescription &amp; non-prescription</div>
+    <div class="val-item"><div class="val-dot"></div>30-day comfort guarantee</div>
+    <div class="val-item"><div class="val-dot"></div>COD available</div>
+  </div>
+
+  <!-- Split panels -->
+  <section style="padding:90px 48px;background:#050505;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1400px;margin:0 auto;">
+      <div onclick="go('tech')" style="position:relative;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:44px;cursor:pointer;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,#1e2018,#080808);transition:transform .6s ease;" class="dp-zoom"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.88) 30%,transparent);"></div>
+        <div style="position:relative;z-index:2;">
+          <div style="font-family:var(--fd);font-size:70px;font-weight:300;color:rgba(201,169,110,.1);line-height:1;margin-bottom:-12px;">01</div>
+          <h2 style="font-family:var(--fd);font-size:30px;font-weight:300;color:var(--cream);margin-bottom:8px;">Precision Korean Technology</h2>
+          <p style="font-size:13px;color:var(--text);opacity:.68;line-height:1.6;max-width:300px;margin-bottom:16px;">Multi-layer micro-pattern rendering that mimics natural iris depth.</p>
+          <span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">Explore the technology →</span>
+        </div>
+      </div>
+      <div onclick="go('plp')" style="position:relative;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:44px;cursor:pointer;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 30%,#1e1410,#0a0806);transition:transform .6s ease;" class="dp-zoom"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.88) 30%,transparent);"></div>
+        <div style="position:relative;z-index:2;">
+          <div style="font-family:var(--fd);font-size:70px;font-weight:300;color:rgba(201,169,110,.1);line-height:1;margin-bottom:-12px;">02</div>
+          <h2 style="font-family:var(--fd);font-size:30px;font-weight:300;color:var(--cream);margin-bottom:8px;">Crafted for Indian Skin</h2>
+          <p style="font-size:13px;color:var(--text);opacity:.68;line-height:1.6;max-width:300px;margin-bottom:16px;">Six shades calibrated against the Fitzpatrick scale for South Asian complexions.</p>
+          <span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">View the collection →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestsellers -->
+  <section style="padding:80px 48px;background:var(--black2);">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The Collection</div>
+        <h2 style="font-family:var(--fd);font-size:40px;font-weight:300;color:var(--cream);">Bestselling Lenses</h2>
+      </div>
+      <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);cursor:pointer;" onclick="go('plp')">View all shades →</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;">
+      <div id="hpc-stone"></div>
+      <div id="hpc-sage"></div>
+      <div id="hpc-sand"></div>
+    </div>
+  </section>
+
+  <!-- How to use -->
+  <section style="padding:80px 48px;background:var(--g1);">
+    <div class="eyebrow">Getting Started</div>
+    <h2 style="font-family:var(--fd);font-size:36px;font-weight:300;color:var(--cream);">How to Wear Monvue</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;">
+      <div style="padding:28px 24px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:border-color .2s;" onmouseover="this.style.borderTopColor='var(--gold)'" onmouseout="this.style.borderTopColor='transparent'">
+        <div style="font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.15);line-height:1;margin-bottom:14px;">01</div>
+        <div style="font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:7px;">Wash your hands</div>
+        <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Always clean hands before handling lenses.</div>
+      </div>
+      <div style="padding:28px 24px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:border-color .2s;" onmouseover="this.style.borderTopColor='var(--gold)'" onmouseout="this.style.borderTopColor='transparent'">
+        <div style="font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.15);line-height:1;margin-bottom:14px;">02</div>
+        <div style="font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:7px;">Check orientation</div>
+        <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Edges curve up like a bowl — not a saucer.</div>
+      </div>
+      <div style="padding:28px 24px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:border-color .2s;" onmouseover="this.style.borderTopColor='var(--gold)'" onmouseout="this.style.borderTopColor='transparent'">
+        <div style="font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.15);line-height:1;margin-bottom:14px;">03</div>
+        <div style="font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:7px;">Apply gently</div>
+        <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Hold lids apart, look up, place on lower white of eye.</div>
+      </div>
+      <div style="padding:28px 24px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:border-color .2s;" onmouseover="this.style.borderTopColor='var(--gold)'" onmouseout="this.style.borderTopColor='transparent'">
+        <div style="font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(201,169,110,.15);line-height:1;margin-bottom:14px;">04</div>
+        <div style="font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:7px;">Wear up to 8 hrs</div>
+        <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Remove and store in solution. Never sleep in lenses.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust grid -->
+  <section style="padding:60px 48px;background:#050505;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+      <div style="padding:30px 18px;text-align:center;border:1px solid rgba(201,169,110,.08);transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.borderColor='rgba(201,169,110,.08)'">
+        <div style="font-size:24px;margin-bottom:10px;">🇰🇷</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px;">Made in Korea</div>
+        <div style="font-size:12px;color:var(--g3);line-height:1.5;">Precision-manufactured by Korea's leading optics labs</div>
+      </div>
+      <div style="padding:30px 18px;text-align:center;border:1px solid rgba(201,169,110,.08);transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.borderColor='rgba(201,169,110,.08)'">
+        <div style="font-size:24px;margin-bottom:10px;">🔬</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px;">CDSCO Certified</div>
+        <div style="font-size:12px;color:var(--g3);line-height:1.5;">Compliant with India's Central Drugs Standard Control</div>
+      </div>
+      <div style="padding:30px 18px;text-align:center;border:1px solid rgba(201,169,110,.08);transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.borderColor='rgba(201,169,110,.08)'">
+        <div style="font-size:24px;margin-bottom:10px;">💧</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px;">8-Hour Comfort</div>
+        <div style="font-size:12px;color:var(--g3);line-height:1.5;">Advanced hydrogel for all-day hydration</div>
+      </div>
+      <div style="padding:30px 18px;text-align:center;border:1px solid rgba(201,169,110,.08);transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.borderColor='rgba(201,169,110,.08)'">
+        <div style="font-size:24px;margin-bottom:10px;">↩</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px;">30-Day Returns</div>
+        <div style="font-size:12px;color:var(--g3);line-height:1.5;">Hassle-free returns if you're not satisfied</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMI bar -->
+  <div style="padding:14px 48px;background:var(--g1);border-top:1px solid rgba(201,169,110,.1);display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;">
+    <span style="font-size:11px;color:var(--g3);letter-spacing:.06em;">Easy payment options available</span>
+    <div style="display:flex;gap:8px;">
+      <span style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.22);padding:5px 13px;">Simpl</span>
+      <span style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.22);padding:5px 13px;">LazyPay</span>
+      <span style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.22);padding:5px 13px;">Afterpay</span>
+      <span style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.22);padding:5px 13px;">0% EMI</span>
+    </div>
+  </div>
+
+  <div id="home-footer"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PLP
+═══════════════════════════════════════════════════════════ -->
+<div id="plp" class="page pt-nav">
+
+  <!-- Hero -->
+  <section style="padding:80px 48px 56px;background:linear-gradient(135deg,#0f0c08 0%,#080808 60%,#0a0d0a 100%);position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-60px;top:-60px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.05),transparent 70%);pointer-events:none;"></div>
+    <div class="eyebrow">Shop All Lenses</div>
+    <h1 style="font-family:var(--fd);font-size:clamp(36px,5vw,62px);font-weight:300;color:var(--cream);line-height:1.08;">The Complete<br><em style="font-style:italic;color:var(--gold);">Monvue Collection</em></h1>
+    <p style="font-size:14px;color:var(--text);opacity:.7;max-width:480px;line-height:1.72;margin-top:14px;">Six shades. Precision-made in Korea. Engineered for every South Asian skin tone — prescription to non-prescription.</p>
+    <div style="display:flex;gap:9px;margin-top:20px;flex-wrap:wrap;">
+      <span class="pill pill-gold">🇰🇷 Korean-made</span>
+      <span class="pill pill-rx">Rx Available</span>
+      <span class="pill pill-dim">8-hour wear</span>
+      <span class="pill pill-dim">CDSCO compliant</span>
+    </div>
+  </section>
+
+  <!-- Filter bar -->
+  <div style="padding:13px 48px;background:var(--g1);border-bottom:1px solid rgba(201,169,110,.1);display:flex;align-items:center;gap:0;overflow-x:auto;">
+    <span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin-right:20px;white-space:nowrap;flex-shrink:0;">Filter by</span>
+    <div style="display:flex;gap:6px;" id="plp-filter-skin">
+      <button class="pill pill-dim" style="border:1px solid var(--gold);color:var(--gold);background:rgba(201,169,110,.07);cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterSkin(this,'all')">All Shades</button>
+      <button class="pill pill-dim" style="cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterSkin(this,'light')">For Light Skin</button>
+      <button class="pill pill-dim" style="cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterSkin(this,'medium')">For Medium Skin</button>
+      <button class="pill pill-dim" style="cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterSkin(this,'deep')">For Deep Skin</button>
+    </div>
+    <div style="width:1px;height:24px;background:rgba(255,255,255,.07);margin:0 16px;flex-shrink:0;"></div>
+    <div style="display:flex;gap:6px;">
+      <button class="pill pill-dim" style="border:1px solid var(--gold);color:var(--gold);background:rgba(201,169,110,.07);cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterRx(this,'all')">All</button>
+      <button class="pill pill-dim" style="cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterRx(this,'rx')">Prescription (Rx)</button>
+      <button class="pill pill-dim" style="cursor:pointer;font-family:var(--fb);font-size:11px;letter-spacing:.06em;" onclick="filterRx(this,'norx')">Non-Prescription</button>
+    </div>
+  </div>
+
+  <!-- Results bar -->
+  <div style="padding:13px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);">
+    <span style="font-size:12px;color:var(--g3);"><strong style="color:var(--text);">6</strong> shades available</span>
+    <select style="font-family:var(--fb);font-size:11px;color:var(--text);background:transparent;border:1px solid rgba(255,255,255,.1);padding:7px 12px;cursor:pointer;outline:none;letter-spacing:.05em;appearance:none;">
+      <option>Sort: Best Sellers</option>
+      <option>Sort: Price Low–High</option>
+      <option>Sort: Price High–Low</option>
+    </select>
+  </div>
+
+  <!-- Grid -->
+  <section style="padding:38px 48px 72px;background:var(--black);">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;" id="plp-grid"></div>
+  </section>
+
+  <!-- Compat table -->
+  <section style="padding:56px 48px 76px;background:#050505;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;">
+      <div>
+        <div class="eyebrow">Prescription Guide</div>
+        <h2 style="font-family:var(--fd);font-size:36px;font-weight:300;color:var(--cream);">Find Your Perfect Fit</h2>
+      </div>
+      <p style="font-size:12px;color:var(--g3);max-width:280px;text-align:right;line-height:1.5;">All Monvue lenses available in 0.00 to −8.00. Need help? Chat on WhatsApp.</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Shade</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Tone Recommendation</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Base Curve</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Diameter</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Rx Range</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Non-Rx</th>
+            <th style="font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--g3);padding:11px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Price</th>
+          </tr>
+        </thead>
+        <tbody id="compat-tbody"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:11px;color:var(--g3);">* Toric (CYL/Axis) lenses available on request via WhatsApp.</p>
+  </section>
+
+  <div id="plp-footer"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PDP
+═══════════════════════════════════════════════════════════ -->
+<div id="pdp" class="page pt-nav">
+
+  <!-- Breadcrumb -->
+  <div style="padding:12px 48px;font-size:11px;color:var(--g3);display:flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);">
+    <span style="cursor:pointer;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--g3)'" onclick="go('home')">Home</span>
+    <span>›</span>
+    <span style="cursor:pointer;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--g3)'" onclick="go('plp')">Shop</span>
+    <span>›</span>
+    <span style="color:var(--text);" id="pdp-bc">Stone</span>
+  </div>
+
+  <!-- Main 2-col -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;">
+
+    <!-- Gallery sticky -->
+    <div style="position:sticky;top:64px;height:calc(100vh - 64px);display:flex;gap:11px;padding:28px 22px 28px 48px;overflow:hidden;">
+      <!-- Thumbs -->
+      <div style="display:flex;flex-direction:column;gap:7px;width:68px;">
+        <div style="width:68px;height:68px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <div id="pdp-thumb-0" style="width:34px;height:34px;border-radius:50%;"></div>
+        </div>
+        <div style="width:68px;height:68px;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#1c1c1a,#0a0a08);">
+          <span style="font-size:9px;color:var(--g3);letter-spacing:.05em;">Side</span>
+        </div>
+        <div style="width:68px;height:68px;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;background:radial-gradient(ellipse at 50% 30%,#1a1814,#080808);">
+          <span style="font-size:9px;color:var(--g3);letter-spacing:.05em;">On eye</span>
+        </div>
+      </div>
+      <!-- Main -->
+      <div id="pdp-main-img" style="flex:1;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+        <div id="pdp-main-lens" style="width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;color:rgba(255,255,255,.4);letter-spacing:.08em;transition:all .4s;"></div>
+        <div style="position:absolute;top:16px;left:16px;" class="pill pill-gold">🇰🇷 Made in Korea</div>
+      </div>
+    </div>
+
+    <!-- Purchase panel -->
+    <div style="padding:34px 48px 34px 26px;overflow-y:auto;max-height:calc(100vh - 64px);">
+      <div class="eyebrow" style="margin-bottom:10px;">Korean Cosmetic Lens</div>
+      <h1 id="pdp-name" style="font-family:var(--fd);font-size:clamp(42px,4.5vw,60px);font-weight:300;color:var(--cream);line-height:1;margin-bottom:6px;"></h1>
+      <div id="pdp-shade-desc" style="font-size:13px;color:var(--g3);margin-bottom:16px;letter-spacing:.04em;"></div>
+
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;">
+        <span class="stars">★★★★★</span>
+        <span style="font-size:12px;color:var(--g3);">4.8</span>
+        <span style="font-size:12px;color:var(--gold);cursor:pointer;" onclick="document.getElementById('pdp-revs').scrollIntoView({behavior:'smooth'})">312 reviews</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(8,8,8,.5);border:1px solid rgba(255,255,255,.06);margin-bottom:16px;">
+        <div style="display:flex;"><div style="width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#3a3028,#1a1810);border:1.5px solid var(--black);"></div><div style="width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#3a3028,#1a1810);border:1.5px solid var(--black);margin-left:-5px;"></div><div style="width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#3a3028,#1a1810);border:1.5px solid var(--black);margin-left:-5px;"></div></div>
+        <span style="font-size:11px;color:var(--text);opacity:.75;"><strong style="color:var(--gold);">38 people</strong> viewing right now</span>
+      </div>
+
+      <div style="display:flex;align-items:baseline;gap:11px;margin-bottom:4px;">
+        <span style="font-size:28px;font-weight:500;color:var(--gold);">₹2,490</span>
+        <span style="font-size:13px;color:var(--g3);">per pair</span>
+      </div>
+      <div style="font-size:12px;color:var(--text);opacity:.6;margin-bottom:20px;">EMI from <a style="color:var(--gold);" href="#">₹208/month</a> with Simpl, LazyPay &amp; more</div>
+
+      <div style="height:1px;background:rgba(255,255,255,.07);margin:16px 0;"></div>
+
+      <!-- Shade selector -->
+      <div style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:11px;">Select Shade</div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;" id="pdp-shade-selector"></div>
+
+      <div style="height:1px;background:rgba(255,255,255,.07);margin:16px 0;"></div>
+
+      <!-- Rx box -->
+      <div style="background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.15);padding:17px;margin-bottom:16px;">
+        <div style="font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--cream);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">
+          Prescription Details
+          <span style="font-size:10px;color:var(--gold);font-weight:400;letter-spacing:.05em;cursor:pointer;">How to read mine?</span>
+        </div>
+        <p style="font-size:12px;color:var(--g3);margin-bottom:13px;line-height:1.5;">Select your power, or choose non-prescription if your eyes don't need correction.</p>
+        <div style="display:flex;border:1px solid rgba(255,255,255,.1);margin-bottom:13px;">
+          <button id="rx-btn-rx" style="flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--black);border:none;cursor:pointer;" onclick="setRxType('rx')">With Prescription</button>
+          <button id="rx-btn-no" style="flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--text);border:none;cursor:pointer;" onclick="setRxType('no')">Non-Prescription</button>
+        </div>
+        <div id="rx-fields">
+          <div style="display:flex;gap:11px;margin-bottom:9px;">
+            <div style="flex:1;"><label style="display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-bottom:5px;">Right Eye — SPH</label>
+              <select style="width:100%;font-family:var(--fb);font-size:12px;color:var(--cream);background:rgba(8,8,8,.6);border:1px solid rgba(255,255,255,.12);padding:9px 11px;cursor:pointer;outline:none;appearance:none;"><option>Select power</option><option>0.00 (Plano)</option><option>−0.50</option><option>−0.75</option><option>−1.00</option><option>−1.25</option><option>−1.50</option><option>−1.75</option><option>−2.00</option><option>−2.50</option><option>−3.00</option><option>−3.50</option><option>−4.00</option><option>−4.50</option><option>−5.00</option><option>−5.50</option><option>−6.00</option><option>−7.00</option><option>−8.00</option></select>
+            </div>
+            <div style="flex:1;"><label style="display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-bottom:5px;">Left Eye — SPH</label>
+              <select style="width:100%;font-family:var(--fb);font-size:12px;color:var(--cream);background:rgba(8,8,8,.6);border:1px solid rgba(255,255,255,.12);padding:9px 11px;cursor:pointer;outline:none;appearance:none;"><option>Select power</option><option>0.00 (Plano)</option><option>−0.50</option><option>−0.75</option><option>−1.00</option><option>−1.25</option><option>−1.50</option><option>−1.75</option><option>−2.00</option><option>−2.50</option><option>−3.00</option><option>−3.50</option><option>−4.00</option><option>−4.50</option><option>−5.00</option><option>−5.50</option><option>−6.00</option><option>−7.00</option><option>−8.00</option></select>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--g3);line-height:1.5;">Need CYL/Axis? <a style="color:var(--gold);" href="#">Chat on WhatsApp</a> for toric options.</p>
+          <div style="margin-top:9px;padding:10px;border:1px dashed rgba(201,169,110,.2);display:flex;align-items:center;gap:9px;cursor:pointer;" onmouseover="this.style.borderColor='rgba(201,169,110,.4)'" onmouseout="this.style.borderColor='rgba(201,169,110,.2)'">
+            <span style="font-size:16px;opacity:.6;">📄</span>
+            <span style="font-size:11px;color:var(--g3);line-height:1.4;"><strong style="color:var(--text);display:block;">Upload Prescription (optional)</strong>JPG, PNG, PDF · Max 5MB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qty -->
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <span style="font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--text);width:72px;">Quantity</span>
+        <div style="display:flex;align-items:center;border:1px solid rgba(255,255,255,.12);">
+          <button onclick="chgQty(-1)" style="width:35px;height:35px;background:transparent;border:none;color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>
+          <span id="pdp-qty" style="width:44px;text-align:center;font-size:14px;color:var(--cream);">1</span>
+          <button onclick="chgQty(1)" style="width:35px;height:35px;background:transparent;border:none;color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+        </div>
+        <span style="font-size:11px;color:var(--g3);">Most buy 2 pairs</span>
+      </div>
+
+      <!-- CTA -->
+      <button id="pdp-add-btn" onclick="addToBag()" style="display:block;width:100%;font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--black);background:var(--gold);border:none;padding:16px 32px;cursor:pointer;transition:all .25s;margin-bottom:9px;" onmouseover="this.style.background='var(--gold-l)'" onmouseout="this.style.background='var(--gold)'">Add to Bag — ₹2,490</button>
+      <button style="display:block;width:100%;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid rgba(201,169,110,.25);padding:11px 32px;cursor:pointer;transition:all .2s;margin-bottom:16px;" onmouseover="this.style.background='rgba(201,169,110,.06)'" onmouseout="this.style.background='transparent'">♡ Save to Wishlist</button>
+
+      <!-- Trust badges -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;">
+        <div style="padding:9px 7px;border:1px solid rgba(255,255,255,.07);text-align:center;"><div style="font-size:14px;margin-bottom:3px;">🇰🇷</div><div style="font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3);line-height:1.35;">Made in Korea</div></div>
+        <div style="padding:9px 7px;border:1px solid rgba(255,255,255,.07);text-align:center;"><div style="font-size:14px;margin-bottom:3px;">🔬</div><div style="font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3);line-height:1.35;">CDSCO Certified</div></div>
+        <div style="padding:9px 7px;border:1px solid rgba(255,255,255,.07);text-align:center;"><div style="font-size:14px;margin-bottom:3px;">↩</div><div style="font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3);line-height:1.35;">30-Day Returns</div></div>
+      </div>
+
+      <!-- EMI strip -->
+      <div style="padding:10px 12px;background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.12);margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:var(--text);flex:1;">Pay in easy EMIs — from <strong style="color:var(--gold);">₹208/month</strong></span>
+        <div style="display:flex;gap:5px;"><span style="font-size:10px;border:1px solid rgba(255,255,255,.1);padding:3px 7px;color:var(--g3);">Simpl</span><span style="font-size:10px;border:1px solid rgba(255,255,255,.1);padding:3px 7px;color:var(--g3);">LazyPay</span></div>
+      </div>
+
+      <!-- Accordion -->
+      <div style="border-top:1px solid rgba(255,255,255,.07);">
+        <div class="acc-item" id="acc0" style="border-bottom:1px solid rgba(255,255,255,.07);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;cursor:pointer;" onclick="toggleAcc(0)">
+            <span style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);">Product Details</span>
+            <span id="acc0-arr" style="font-size:18px;color:var(--gold);transition:transform .2s;line-height:1;">+</span>
+          </div>
+          <div id="acc0-body" style="font-size:13px;color:var(--text);opacity:.7;line-height:1.7;padding-bottom:13px;display:none;">Base Curve: 8.6mm · Diameter: 14.2mm · Water Content: 38% · Wear: Daily (8hrs max) · Material: HEMA Hydrogel · Made in Korea</div>
+        </div>
+        <div class="acc-item" id="acc1" style="border-bottom:1px solid rgba(255,255,255,.07);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;cursor:pointer;" onclick="toggleAcc(1)">
+            <span style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);">How to Use</span>
+            <span id="acc1-arr" style="font-size:18px;color:var(--gold);transition:transform .2s;line-height:1;">+</span>
+          </div>
+          <div id="acc1-body" style="font-size:13px;color:var(--text);opacity:.7;line-height:1.7;padding-bottom:13px;display:none;">1. Wash and dry hands. 2. Check lens is right-side out (bowl shape). 3. Hold lids apart, look up, place on lower white of eye. 4. Remove after 8 hours max. Never sleep in cosmetic lenses.</div>
+        </div>
+        <div class="acc-item" id="acc2" style="border-bottom:1px solid rgba(255,255,255,.07);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;cursor:pointer;" onclick="toggleAcc(2)">
+            <span style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);">Shipping &amp; Returns</span>
+            <span id="acc2-arr" style="font-size:18px;color:var(--gold);transition:transform .2s;line-height:1;">+</span>
+          </div>
+          <div id="acc2-body" style="font-size:13px;color:var(--text);opacity:.7;line-height:1.7;padding-bottom:13px;display:none;">Free shipping on orders above ₹999. COD available. 30-day return policy — if not satisfied, we'll make it right.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews + Cross-sell -->
+  <div style="padding:60px 48px;background:#050505;border-top:1px solid rgba(255,255,255,.04);" id="pdp-revs">
+    <div class="eyebrow">Social Proof</div>
+    <h2 style="font-family:var(--fd);font-size:36px;font-weight:300;color:var(--cream);margin-bottom:32px;">What Our Customers Say</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:60px;" id="pdp-reviews"></div>
+    <div class="eyebrow">Discover the Collection</div>
+    <h2 style="font-family:var(--fd);font-size:36px;font-weight:300;color:var(--cream);margin-bottom:32px;">You May Also Like</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;" id="pdp-cross"></div>
+  </div>
+
+  <div id="pdp-footer"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TECHNOLOGY PAGE
+═══════════════════════════════════════════════════════════ -->
+<div id="tech" class="page pt-nav">
+
+  <!-- Hero -->
+  <section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 50%,#1a1410 0%,#080808 55%);">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.022) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;"></div>
+    <div style="padding:80px 48px;position:relative;z-index:2;max-width:880px;">
+      <div class="eyebrow" style="margin-bottom:16px;">Korean Optics Engineering</div>
+      <h1 style="font-family:var(--fd);font-size:clamp(50px,7vw,86px);font-weight:300;color:var(--cream);line-height:1.04;letter-spacing:-.01em;margin-bottom:20px;">Not just a lens.<br><em style="font-style:italic;color:var(--gold);">A precision instrument</em><br>for Indian eyes.</h1>
+      <p style="font-size:16px;color:var(--text);opacity:.74;line-height:1.76;max-width:540px;margin-bottom:36px;">Every Monvue lens is engineered in Korea using multi-layer micro-pattern technology — developed to complement the full spectrum of South Asian skin tones and iris depths.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="go('plp')">Shop the Collection</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('tech-layers').scrollIntoView({behavior:'smooth'})">Explore the technology ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Korea banner -->
+  <div style="background:rgba(201,169,110,.06);border-top:1px solid rgba(201,169,110,.2);border-bottom:1px solid rgba(201,169,110,.2);padding:22px 48px;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px;">🇰🇷</span><div><div style="font-size:13px;font-weight:500;color:var(--cream);">Manufactured in Korea</div><div style="font-size:11px;color:var(--g3);margin-top:1px;">Seoul-based precision optics facility</div></div></div>
+    <div style="width:1px;height:34px;background:rgba(201,169,110,.18);"></div>
+    <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px;">🔬</span><div><div style="font-size:13px;font-weight:500;color:var(--cream);">CDSCO Certified</div><div style="font-size:11px;color:var(--g3);margin-top:1px;">India's Central Drugs Standard Control</div></div></div>
+    <div style="width:1px;height:34px;background:rgba(201,169,110,.18);"></div>
+    <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px;">💧</span><div><div style="font-size:13px;font-weight:500;color:var(--cream);">38% Water Content</div><div style="font-size:11px;color:var(--g3);margin-top:1px;">HEMA hydrogel for all-day hydration</div></div></div>
+    <div style="width:1px;height:34px;background:rgba(201,169,110,.18);"></div>
+    <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px;">⏱</span><div><div style="font-size:13px;font-weight:500;color:var(--cream);">8-Hour Wear</div><div style="font-size:11px;color:var(--g3);margin-top:1px;">Safe daily wear, tested and certified</div></div></div>
+  </div>
+
+  <!-- Feature 1 -->
+  <section style="padding:88px 48px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1380px;margin:0 auto;">
+    <div style="position:relative;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 40% 40%,#1e1e1a,#080808);">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+        <circle cx="130" cy="130" r="120" stroke="rgba(201,169,110,0.1)" stroke-width="0.8"/>
+        <circle cx="130" cy="130" r="92"  stroke="rgba(201,169,110,0.18)" stroke-width="0.6"/>
+        <circle cx="130" cy="130" r="64"  stroke="rgba(201,169,110,0.3)" stroke-width="0.8"/>
+        <circle cx="130" cy="130" r="40"  stroke="rgba(201,169,110,0.48)" stroke-width="1"/>
+        <circle cx="130" cy="130" r="20"  fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.6)" stroke-width="1"/>
+        <line x1="130" y1="90" x2="130" y2="10" stroke="rgba(201,169,110,0.12)" stroke-width="0.5"/>
+        <line x1="168" y1="103" x2="220" y2="68" stroke="rgba(201,169,110,0.12)" stroke-width="0.5"/>
+        <line x1="182" y1="145" x2="242" y2="158" stroke="rgba(201,169,110,0.12)" stroke-width="0.5"/>
+        <line x1="92" y1="103" x2="40" y2="68" stroke="rgba(201,169,110,0.12)" stroke-width="0.5"/>
+        <line x1="78" y1="145" x2="18" y2="158" stroke="rgba(201,169,110,0.12)" stroke-width="0.5"/>
+        <text x="130" y="137" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="rgba(201,169,110,0.55)" letter-spacing="2">STONE</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Feature 01</div>
+      <span style="font-family:var(--fd);font-size:86px;font-weight:300;color:rgba(201,169,110,.07);line-height:1;margin-bottom:-20px;display:block;">01</span>
+      <h2 style="font-family:var(--fd);font-size:clamp(28px,3.5vw,44px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:13px;">Micro-Pattern<br><em style="font-style:italic;color:var(--gold);">Rendering</em></h2>
+      <p style="font-size:15px;color:var(--text);opacity:.74;line-height:1.75;margin-bottom:9px;">Most cosmetic lenses use a single flat pigment layer that sits visibly on the iris. Monvue uses 8 micro-printed layers at sub-millimetre resolution that mimic the radial fibre structure of a natural iris.</p>
+      <div style="font-size:14px;font-weight:500;color:var(--cream);padding:12px 15px;border-left:2px solid var(--gold);background:rgba(201,169,110,.05);margin:15px 0;line-height:1.5;"><span style="color:var(--gold);">In plain English:</span> your eyes look naturally coloured, not like you're wearing contacts.</div>
+      <div style="display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;">
+        <div><div style="font-family:var(--fd);font-size:28px;font-weight:300;color:var(--gold);">8</div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);margin-top:1px;">Printed layers</div></div>
+        <div><div style="font-family:var(--fd);font-size:28px;font-weight:300;color:var(--gold);">0.02mm</div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);margin-top:1px;">Print resolution</div></div>
+        <div><div style="font-family:var(--fd);font-size:28px;font-weight:300;color:var(--gold);">14.2mm</div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);margin-top:1px;">Diameter</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Feature 2 -->
+  <section style="padding:88px 48px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1380px;margin:0 auto;direction:rtl;">
+    <div style="direction:ltr;position:relative;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 60% 50%,#141a14,#080808);">
+      <svg width="260" height="240" viewBox="0 0 260 240" fill="none">
+        <defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(201,169,110,0.06)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <ellipse cx="130" cy="120" rx="105" ry="28" stroke="rgba(201,169,110,0.22)" stroke-width="0.8" fill="rgba(201,169,110,0.04)"/>
+        <ellipse cx="130" cy="120" rx="105" ry="14" stroke="rgba(201,169,110,0.12)" stroke-width="0.5" fill="none"/>
+        <circle cx="88"  cy="74" r="5" fill="rgba(120,200,255,0.22)" stroke="rgba(120,200,255,0.45)" stroke-width="0.6"/>
+        <circle cx="145" cy="60" r="3.5" fill="rgba(120,200,255,0.18)" stroke="rgba(120,200,255,0.4)" stroke-width="0.5"/>
+        <circle cx="178" cy="82" r="6" fill="rgba(120,200,255,0.22)" stroke="rgba(120,200,255,0.45)" stroke-width="0.6"/>
+        <circle cx="112" cy="168" r="4.5" fill="rgba(120,200,255,0.18)" stroke="rgba(120,200,255,0.4)" stroke-width="0.5"/>
+        <circle cx="160" cy="174" r="3.5" fill="rgba(120,200,255,0.22)" stroke="rgba(120,200,255,0.45)" stroke-width="0.5"/>
+        <text x="130" y="115" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="rgba(201,169,110,0.5)" font-weight="300">38%</text>
+        <text x="130" y="132" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(201,169,110,0.32)" letter-spacing="2">WATER CONTENT</text>
+      </svg>
+    </div>
+    <div style="direction:ltr;">
+      <div class="eyebrow">Feature 02</div>
+      <span style="font-family:var(--fd);font-size:86px;font-weight:300;color:rgba(201,169,110,.07);line-height:1;margin-bottom:-20px;display:block;">02</span>
+      <h2 style="font-family:var(--fd);font-size:clamp(28px,3.5vw,44px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:13px;">Advanced Hydrogel<br><em style="font-style:italic;color:var(--gold);">Comfort</em></h2>
+      <p style="font-size:15px;color:var(--text);opacity:.74;line-height:1.75;margin-bottom:9px;">38% water-content HEMA hydrogel maintains moisture through an 8-hour wear cycle. The material allows oxygen transmission to your cornea, preventing redness and fatigue.</p>
+      <div style="font-size:14px;font-weight:500;color:var(--cream);padding:12px 15px;border-left:2px solid var(--gold);background:rgba(201,169,110,.05);margin:15px 0;line-height:1.5;"><span style="color:var(--gold);">In plain English:</span> your eyes stay white, comfortable, and hydrated all day — not red by 3pm.</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Feature 3 -->
+  <section style="padding:88px 48px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1380px;margin:0 auto;">
+    <div style="position:relative;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#181814,#080808);">
+      <svg width="300" height="200" viewBox="0 0 300 200" fill="none">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F5D5A8" stop-opacity="0.6"/><stop offset="50%" stop-color="#A87C50" stop-opacity="0.6"/><stop offset="100%" stop-color="#4A2810" stop-opacity="0.6"/></linearGradient></defs>
+        <rect x="20" y="90" width="260" height="16" rx="8" fill="url(#sg)"/>
+        <circle cx="47"  cy="55" r="17" fill="rgba(78,78,76,0.8)"  stroke="rgba(201,169,110,0.38)" stroke-width="0.8"/>
+        <circle cx="95"  cy="55" r="17" fill="rgba(42,72,40,0.8)"  stroke="rgba(201,169,110,0.3)"  stroke-width="0.6"/>
+        <circle cx="143" cy="55" r="17" fill="rgba(90,64,40,0.8)"  stroke="rgba(201,169,110,0.3)"  stroke-width="0.6"/>
+        <circle cx="191" cy="55" r="17" fill="rgba(122,96,40,0.8)" stroke="rgba(201,169,110,0.3)"  stroke-width="0.6"/>
+        <circle cx="239" cy="55" r="17" fill="rgba(40,40,40,0.8)"  stroke="rgba(201,169,110,0.3)"  stroke-width="0.6"/>
+        <text x="47"  y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7.5" fill="rgba(201,169,110,0.48)" letter-spacing="1">STONE</text>
+        <text x="95"  y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7.5" fill="rgba(201,169,110,0.48)" letter-spacing="1">SAGE</text>
+        <text x="143" y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7.5" fill="rgba(201,169,110,0.48)" letter-spacing="1">SAND</text>
+        <text x="191" y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7.5" fill="rgba(201,169,110,0.48)" letter-spacing="1">HONEY</text>
+        <text x="239" y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7.5" fill="rgba(201,169,110,0.48)" letter-spacing="1">L.GREY</text>
+        <text x="150" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(201,169,110,0.28)" letter-spacing="3">FITZPATRICK SCALE III – VI</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Feature 03</div>
+      <span style="font-family:var(--fd);font-size:86px;font-weight:300;color:rgba(201,169,110,.07);line-height:1;margin-bottom:-20px;display:block;">03</span>
+      <h2 style="font-family:var(--fd);font-size:clamp(28px,3.5vw,44px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:13px;">Calibrated for<br><em style="font-style:italic;color:var(--gold);">Indian Skin Tones</em></h2>
+      <p style="font-size:15px;color:var(--text);opacity:.74;line-height:1.75;margin-bottom:9px;">Western brands calibrate pigments for Caucasian skin — resulting in over-saturated, jarring shades on South Asian complexions. Monvue's formulas are built from scratch against Fitzpatrick Scale III–VI.</p>
+      <div style="font-size:14px;font-weight:500;color:var(--cream);padding:12px 15px;border-left:2px solid var(--gold);background:rgba(201,169,110,.05);margin:15px 0;line-height:1.5;"><span style="color:var(--gold);">In plain English:</span> these shades were made for Indian skin — they look natural, not jarring.</div>
+    </div>
+  </section>
+
+  <!-- Mid CTA -->
+  <section style="padding:76px 48px;text-align:center;background:linear-gradient(135deg,#0f0c08,#080808 50%,#0a0d0a);border-top:1px solid rgba(201,169,110,.1);border-bottom:1px solid rgba(201,169,110,.1);">
+    <h2 style="font-family:var(--fd);font-size:clamp(28px,4vw,48px);font-weight:300;color:var(--cream);margin-bottom:11px;">Ready to experience<br><em style="font-style:italic;color:var(--gold);">Korean precision</em>?</h2>
+    <p style="font-size:15px;color:var(--text);opacity:.7;max-width:440px;margin:0 auto 28px;line-height:1.7;">Shop all six shades with full prescription availability from 0.00 to −8.00 SPH.</p>
+    <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="go('plp')">Shop the Collection</button>
+      <button class="btn btn-ghost" onclick="go('plp')">Find your shade →</button>
+    </div>
+  </section>
+
+  <!-- Layers -->
+  <section style="padding:76px 48px;background:var(--g1);" id="tech-layers">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:52px;">
+        <div class="eyebrow" style="justify-content:center;">What's inside every lens</div>
+        <h2 style="font-family:var(--fd);font-size:clamp(32px,5vw,52px);font-weight:300;color:var(--cream);margin-bottom:12px;">The Four-Layer System</h2>
+        <p style="font-size:15px;color:var(--text);opacity:.7;max-width:500px;margin:0 auto;line-height:1.7;">Each lens is built from four distinct layers, each with a specific function contributing to comfort, clarity, and colour fidelity.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+        <div style="padding:28px 22px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:all .25s;" onmouseover="this.style.borderTopColor='var(--gold)';this.style.background='rgba(201,169,110,.03)'" onmouseout="this.style.borderTopColor='transparent';this.style.background='rgba(0,0,0,.3)'">
+          <div style="font-family:var(--fd);font-size:48px;font-weight:300;color:rgba(201,169,110,.12);line-height:1;margin-bottom:9px;">01</div>
+          <div style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:5px;">Base Layer</div>
+          <div style="font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.05em;">HEMA Hydrogel</div>
+          <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Structural foundation. Soft, flexible material that conforms to your corneal curve.</div>
+          <div style="margin-top:9px;font-size:12px;color:var(--gold-l);font-style:italic;">"Sits like it's not there"</div>
+        </div>
+        <div style="padding:28px 22px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:all .25s;" onmouseover="this.style.borderTopColor='var(--gold)';this.style.background='rgba(201,169,110,.03)'" onmouseout="this.style.borderTopColor='transparent';this.style.background='rgba(0,0,0,.3)'">
+          <div style="font-family:var(--fd);font-size:48px;font-weight:300;color:rgba(201,169,110,.12);line-height:1;margin-bottom:9px;">02</div>
+          <div style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:5px;">Colour Layer</div>
+          <div style="font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.05em;">Micro-Pigment Matrix</div>
+          <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">FDA-approved pigments sandwiched between polymer layers — never touching your cornea.</div>
+          <div style="margin-top:9px;font-size:12px;color:var(--gold-l);font-style:italic;">"Pigments never touch the eye"</div>
+        </div>
+        <div style="padding:28px 22px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:all .25s;" onmouseover="this.style.borderTopColor='var(--gold)';this.style.background='rgba(201,169,110,.03)'" onmouseout="this.style.borderTopColor='transparent';this.style.background='rgba(0,0,0,.3)'">
+          <div style="font-family:var(--fd);font-size:48px;font-weight:300;color:rgba(201,169,110,.12);line-height:1;margin-bottom:9px;">03</div>
+          <div style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:5px;">Pattern Layer</div>
+          <div style="font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.05em;">8-Layer Iris Print</div>
+          <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Eight micro-printed pattern layers create the illusion of natural iris depth and radial structure.</div>
+          <div style="margin-top:9px;font-size:12px;color:var(--gold-l);font-style:italic;">"Looks like your own iris, amplified"</div>
+        </div>
+        <div style="padding:28px 22px;background:rgba(0,0,0,.3);border-top:2px solid transparent;transition:all .25s;" onmouseover="this.style.borderTopColor='var(--gold)';this.style.background='rgba(201,169,110,.03)'" onmouseout="this.style.borderTopColor='transparent';this.style.background='rgba(0,0,0,.3)'">
+          <div style="font-family:var(--fd);font-size:48px;font-weight:300;color:rgba(201,169,110,.12);line-height:1;margin-bottom:9px;">04</div>
+          <div style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:5px;">Surface Coat</div>
+          <div style="font-size:11px;color:var(--gold);margin-bottom:7px;letter-spacing:.05em;">Hydrophilic Coating</div>
+          <div style="font-size:13px;color:var(--text);opacity:.62;line-height:1.6;">Water-attracting surface treatment keeps each lens lubricated, reducing friction and redness.</div>
+          <div style="margin-top:9px;font-size:12px;color:var(--gold-l);font-style:italic;">"Eyes stay white and comfortable"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison table -->
+  <section style="padding:88px 48px;background:#050505;">
+    <div style="max-width:860px;margin:0 auto;">
+      <div class="eyebrow">How we compare</div>
+      <h2 style="font-family:var(--fd);font-size:clamp(30px,4vw,46px);font-weight:300;color:var(--cream);margin-bottom:8px;">Monvue vs the alternatives</h2>
+      <p style="font-size:14px;color:var(--g3);margin-bottom:36px;line-height:1.65;">Most coloured lenses in India are calibrated for Western markets. Here's how Monvue is different.</p>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead><tr>
+          <th style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:12px 17px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Feature</th>
+          <th style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:12px 17px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(201,169,110,.04);border-left:1px solid rgba(201,169,110,.12);border-right:1px solid rgba(201,169,110,.12);">Monvue</th>
+          <th style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:12px 17px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Generic imports</th>
+          <th style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:12px 17px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);">Western brands</th>
+        </tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04);">
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">Calibrated for Indian skin</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">✓</td>
+            <td style="padding:12px 17px;font-size:15px;color:#555;">✗</td>
+            <td style="padding:12px 17px;font-size:15px;color:#555;">✗</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04);">
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">Korean manufacturing</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">✓</td>
+            <td style="padding:12px 17px;font-size:15px;color:#555;">✗</td>
+            <td style="padding:12px 17px;font-size:13px;color:var(--text);">Varies</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04);">
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">Prescription to −8.00 SPH</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">✓</td>
+            <td style="padding:12px 17px;font-size:13px;color:var(--text);">Limited</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;">✓</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04);">
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">CDSCO certified for India</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">✓</td>
+            <td style="padding:12px 17px;font-size:15px;color:#555;">✗</td>
+            <td style="padding:12px 17px;font-size:13px;color:var(--text);">Varies</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.04);">
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">Sandwiched pigment (safe)</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">✓</td>
+            <td style="padding:12px 17px;font-size:15px;color:#555;">✗</td>
+            <td style="padding:12px 17px;font-size:15px;color:#4CAF90;">✓</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 17px;font-size:13px;color:var(--cream);">Price per pair (India)</td>
+            <td style="padding:12px 17px;font-size:13px;font-weight:500;color:var(--gold);background:rgba(201,169,110,.03);border-left:1px solid rgba(201,169,110,.1);border-right:1px solid rgba(201,169,110,.1);">₹2,490</td>
+            <td style="padding:12px 17px;font-size:13px;color:var(--text);">₹800–₹1,500</td>
+            <td style="padding:12px 17px;font-size:13px;color:var(--text);">₹3,500–₹6,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="tech-footer"></div>
+</div>
+
+<!-- WhatsApp -->
+<div id="wa" onclick="alert('Opening WhatsApp...')">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════════ */
+const SHADES = [
+  {id:'stone', name:'Stone',     desc:'Cool grey · Medium to deep skin tones',       canCls:'can-stone', bgCls:'bg-stone', badge:'Bestseller', stars:312, skin:'deep'},
+  {id:'sage',  name:'Sage',      desc:'Warm green · Flattering on all Indian tones',  canCls:'can-sage',  bgCls:'bg-sage',  badge:null,         stars:289, skin:'all'},
+  {id:'sand',  name:'Sand',      desc:'Honey brown · Wheatish to deep skin',          canCls:'can-sand',  bgCls:'bg-sand',  badge:'Popular',    stars:241, skin:'medium'},
+  {id:'honey', name:'Honey',     desc:'Warm amber · Light to medium skin',            canCls:'can-honey', bgCls:'bg-honey', badge:'New',         stars:98,  skin:'light'},
+  {id:'lgrey', name:'Light Grey',desc:'Icy silver · Striking on deep complexions',   canCls:'can-lgrey', bgCls:'bg-lgrey', badge:null,          stars:176, skin:'all'},
+  {id:'choco', name:'Chocolate', desc:'Deep brown · Natural on all skin tones',      canCls:'can-choco', bgCls:'bg-choco', badge:null,          stars:204, skin:'all'},
+];
+
+const REVIEWS = [
+  {name:'Priya K.',    meta:'Age 24 · Female · Medium skin · Delhi',    text:'"These look completely natural on me. Stone is so subtle — everyone thinks it\'s my real eye colour."',       tags:['Stone','−2.00','Medium skin']},
+  {name:'Rohan V.',    meta:'Age 28 · Male · Wheatish skin · Mumbai',   text:'"The Korean quality is obvious from the packaging. Comfortable all 8 hours. Finally a brand that covers −5.50."', tags:['Stone','−5.50','High Rx']},
+  {name:'Nandini H.',  meta:'Age 22 · Female · Dark skin · Bangalore',  text:'"So happy to find a brand for darker skin. Stone pops beautifully on my complexion without looking fake."',       tags:['Stone','0.00','Deep skin']},
+];
+
+const COMPAT = [
+  {shade:'Stone',      tone:'Medium–Deep',    rx:'0.00 to −8.00', price:'₹2,490'},
+  {shade:'Sage',       tone:'All Tones',      rx:'0.00 to −8.00', price:'₹2,490'},
+  {shade:'Sand',       tone:'Wheatish–Deep',  rx:'0.00 to −8.00', price:'₹2,490'},
+  {shade:'Honey',      tone:'Light–Medium',   rx:'0.00 to −6.00', price:'₹2,490'},
+  {shade:'Light Grey', tone:'All Tones',      rx:'0.00 to −8.00', price:'₹2,490'},
+  {shade:'Chocolate',  tone:'All Tones',      rx:'0.00 to −8.00', price:'₹2,490'},
+];
+
+let currentShade = SHADES[0];
+let qty = 1;
+
+/* ═══════════════════════════════════════════════════════════
+   ROUTING
+═══════════════════════════════════════════════════════════ */
+function go(pageId, shadeId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === pageId);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  if (pageId === 'pdp') {
+    if (shadeId) currentShade = SHADES.find(s => s.id === shadeId) || SHADES[0];
+    renderPDP();
+  }
+  return false;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER (shared)
+═══════════════════════════════════════════════════════════ */
+function footerHTML() {
+  return `<footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">monvue<sup style="font-size:13px">®</sup></div>
+        <p class="footer-tagline">Contact lenses engineered for Indian skin tones. Precision-made in Korea.</p>
+        <div class="footer-social"><span class="soc-btn">ig</span><span class="soc-btn">yt</span><span class="soc-btn">fb</span></div>
+      </div>
+      <div class="f-col"><h4>Shop</h4><a href="#" onclick="go('plp')">All Lenses</a><a href="#" onclick="go('plp')">Prescription Lenses</a><a href="#" onclick="go('plp')">Non-Prescription</a></div>
+      <div class="f-col"><h4>Help</h4><a href="#">How to Wear</a><a href="#">Prescription Guide</a><a href="#">Shipping & Returns</a><a href="#" onclick="go('home')">Contact Us</a></div>
+      <div class="f-col"><h4>Company</h4><a href="#" onclick="go('home')">Our Story</a><a href="#" onclick="go('tech')">Technology</a><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="footer-bot"><span class="footer-bot-l">© 2025 Monvue. All rights reserved. · Terms · Privacy</span><span class="footer-bot-r">Precision-made in Korea · Proudly Indian</span></div>
+  </footer>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRODUCT CARD
+═══════════════════════════════════════════════════════════ */
+function productCardHTML(shade, showBadge=true) {
+  const pwrs = ['0.00','−1.00','−2.00','−3.00','−4.00'];
+  const badgeHTML = showBadge && shade.badge
+    ? `<span class="pill ${shade.badge==='Bestseller'?'pill-solid':shade.badge==='New'?'pill-dim':'pill-gold'}" style="display:block;margin-bottom:6px;">${shade.badge}</span>` : '';
+  return `<div class="pc" onclick="go('pdp','${shade.id}')">
+    <div class="pc-img">
+      <div class="pc-bg ${shade.bgCls}"></div>
+      <div class="pc-center"><div class="canister ${shade.canCls}">${shade.name}</div></div>
+      <div class="pc-badges">
+        ${badgeHTML}
+        <span class="pill pill-gold">🇰🇷 Korea</span>
+        <span class="pill pill-rx">Rx Available</span>
+      </div>
+      <div class="pc-qa" onclick="event.stopPropagation()">
+        <div class="qa-lbl">Quick select power (SPH)</div>
+        <div class="qa-opts">
+          ${pwrs.map((p,i)=>`<button class="qa-opt${i===2?' sel':''}" onclick="event.stopPropagation();this.closest('.qa-opts').querySelectorAll('.qa-opt').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')">${p}</button>`).join('')}
+          <button class="qa-opt" onclick="event.stopPropagation();go('pdp','${shade.id}')">All →</button>
+        </div>
+      </div>
+    </div>
+    <div class="pc-info">
+      <div class="pc-stars-row"><span class="stars">★★★★★</span><span style="font-size:10px;color:var(--g3);">(${shade.stars})</span></div>
+      <div class="pc-name">${shade.name}</div>
+      <div class="pc-desc">${shade.desc}</div>
+      <div class="pc-foot">
+        <div><div class="pc-price">₹2,490</div><div class="pc-price-sub">per pair · EMI ₹208/mo</div></div>
+        <button class="pc-add" onclick="event.stopPropagation();go('pdp','${shade.id}')">Select &amp; Buy</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PLP RENDER
+═══════════════════════════════════════════════════════════ */
+function renderPLP() {
+  const grid = document.getElementById('plp-grid');
+  if (grid) grid.innerHTML = SHADES.map(s => productCardHTML(s)).join('');
+  const tbody = document.getElementById('compat-tbody');
+  if (tbody) tbody.innerHTML = COMPAT.map(r => `<tr>
+    <td style="color:var(--cream);font-weight:500;padding:11px 15px;">${r.shade}</td>
+    <td style="padding:11px 15px;color:var(--text);font-size:13px;">${r.tone}</td>
+    <td style="padding:11px 15px;color:var(--text);font-size:13px;">8.6mm</td>
+    <td style="padding:11px 15px;color:var(--text);font-size:13px;">14.2mm</td>
+    <td style="padding:11px 15px;font-size:11px;color:var(--g3);">${r.rx}</td>
+    <td style="padding:11px 15px;color:#4CAF90;font-size:15px;">✓</td>
+    <td style="padding:11px 15px;color:var(--gold);font-weight:500;">${r.price}</td>
+  </tr>`).join('');
+  document.getElementById('plp-footer').innerHTML = footerHTML();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PDP RENDER
+═══════════════════════════════════════════════════════════ */
+function renderPDP() {
+  const s = currentShade;
+  document.getElementById('pdp-bc').textContent = s.name;
+  document.getElementById('pdp-name').textContent = s.name;
+  document.getElementById('pdp-shade-desc').textContent = s.desc;
+
+  const mainLens = document.getElementById('pdp-main-lens');
+  mainLens.className = `canister ${s.canCls}`;
+  mainLens.style.cssText = 'width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;color:rgba(255,255,255,.4);letter-spacing:.08em;transition:all .4s;';
+  mainLens.textContent = s.name;
+
+  const mainImg = document.getElementById('pdp-main-img');
+  mainImg.className = '';
+  mainImg.style.background = '';
+  mainImg.querySelectorAll('.dynamic-bg').forEach(e=>e.remove());
+  const bgDiv = document.createElement('div');
+  bgDiv.className = `dynamic-bg ${s.bgCls}`;
+  bgDiv.style.cssText = 'position:absolute;inset:0;';
+  mainImg.insertBefore(bgDiv, mainImg.firstChild);
+
+  const t0 = document.getElementById('pdp-thumb-0');
+  if(t0) { t0.className = `canister ${s.canCls}`; t0.style.cssText='width:34px;height:34px;border-radius:50%;'; }
+
+  // Shade selector
+  const ss = document.getElementById('pdp-shade-selector');
+  ss.innerHTML = SHADES.map(sh => `<div class="sd sd-${sh.id}${sh.id===s.id?' act':''}" title="${sh.name}" onclick="switchShade('${sh.id}')"></div>`).join('');
+
+  // Update add btn
+  document.getElementById('pdp-add-btn').textContent = `Add to Bag — ₹${(2490*qty).toLocaleString('en-IN')}`;
+
+  // Reviews
+  const rv = document.getElementById('pdp-reviews');
+  rv.innerHTML = REVIEWS.map(r => `<div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:18px;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,169,110,.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div><div style="font-size:13px;font-weight:500;color:var(--cream);">${r.name}</div><div style="font-size:10px;color:var(--g3);margin-top:2px;">${r.meta}</div></div>
+      <span class="stars" style="font-size:11px;">★★★★★</span>
+    </div>
+    <p style="font-size:13px;color:var(--text);opacity:.72;line-height:1.65;margin-bottom:9px;">${r.text}</p>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;">${r.tags.map(t=>`<span style="font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.2);padding:3px 7px;">${t}</span>`).join('')}</div>
+    <div style="font-size:10px;color:#4CAF90;margin-top:7px;">✓ Recommends Monvue</div>
+  </div>`).join('');
+
+  // Cross-sell (other 3 shades)
+  const cross = SHADES.filter(sh => sh.id !== s.id).slice(0,3);
+  const cx = document.getElementById('pdp-cross');
+  cx.innerHTML = cross.map(sh => `<div onclick="switchShade('${sh.id}')" style="cursor:pointer;">
+    <div style="position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <div class="${sh.bgCls}" style="position:absolute;inset:0;transition:transform .5s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div class="canister ${sh.canCls}" style="position:relative;z-index:2;">${sh.name}</div>
+    </div>
+    <div style="padding:13px 0;">
+      <div style="font-family:var(--fd);font-size:18px;color:var(--cream);margin-bottom:3px;">${sh.name}</div>
+      <div style="font-size:14px;color:var(--gold);margin-bottom:8px;">₹2,490</div>
+      <button style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.25);padding:7px 14px;background:transparent;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--gold)';this.style.color='var(--black)'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">View Details</button>
+    </div>
+  </div>`).join('');
+
+  document.getElementById('pdp-footer').innerHTML = footerHTML();
+}
+
+function switchShade(id) {
+  currentShade = SHADES.find(s => s.id === id) || SHADES[0];
+  renderPDP();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HOMEPAGE CARDS
+═══════════════════════════════════════════════════════════ */
+function renderHomeCards() {
+  ['stone','sage','sand'].forEach(id => {
+    const el = document.getElementById(`hpc-${id}`);
+    if(el) el.innerHTML = productCardHTML(SHADES.find(s=>s.id===id));
+  });
+  document.getElementById('home-footer').innerHTML = footerHTML();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ACCORDION
+═══════════════════════════════════════════════════════════ */
+function toggleAcc(i) {
+  const body = document.getElementById(`acc${i}-body`);
+  const arr = document.getElementById(`acc${i}-arr`);
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  arr.style.transform = open ? 'rotate(0deg)' : 'rotate(45deg)';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RX TYPE
+═══════════════════════════════════════════════════════════ */
+function setRxType(type) {
+  const rxBtn = document.getElementById('rx-btn-rx');
+  const noBtn = document.getElementById('rx-btn-no');
+  const fields = document.getElementById('rx-fields');
+  if (type === 'rx') {
+    rxBtn.style.cssText = 'flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--black);border:none;cursor:pointer;';
+    noBtn.style.cssText = 'flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--text);border:none;cursor:pointer;';
+    fields.style.display = 'block';
+  } else {
+    rxBtn.style.cssText = 'flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--text);border:none;cursor:pointer;';
+    noBtn.style.cssText = 'flex:1;padding:8px;font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--black);border:none;cursor:pointer;';
+    fields.style.display = 'none';
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   QTY
+═══════════════════════════════════════════════════════════ */
+function chgQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('pdp-qty').textContent = qty;
+  document.getElementById('pdp-add-btn').textContent = `Add to Bag — ₹${(2490*qty).toLocaleString('en-IN')}`;
+}
+
+function addToBag() {
+  const btn = document.getElementById('pdp-add-btn');
+  const orig = btn.textContent;
+  btn.textContent = '✓ Added to Bag!';
+  btn.style.background = '#4CAF90';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = 'var(--gold)'; }, 1800);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FILTER HELPERS
+═══════════════════════════════════════════════════════════ */
+function filterSkin(btn, val) {
+  document.querySelectorAll('#plp-filter-skin button').forEach(b => {
+    b.style.borderColor='rgba(255,255,255,.09)'; b.style.color='var(--text)'; b.style.background='transparent';
+  });
+  btn.style.borderColor='var(--gold)'; btn.style.color='var(--gold)'; btn.style.background='rgba(201,169,110,.07)';
+}
+function filterRx(btn, val) {
+  btn.style.borderColor = btn.style.borderColor === 'var(--gold)' ? 'rgba(255,255,255,.09)' : 'var(--gold)';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+renderHomeCards();
+renderPLP();
+
+// Panel zoom on hover
+document.querySelectorAll('.dp-zoom').forEach(el => {
+  el.parentElement.addEventListener('mouseenter', () => el.style.transform='scale(1.04)');
+  el.parentElement.addEventListener('mouseleave', () => el.style.transform='scale(1)');
+});
+</script>
+</body>
+</html>
